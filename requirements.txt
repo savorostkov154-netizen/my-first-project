@@ -1,0 +1,2 @@
+# External packages are not required for the local MVP.
+# Run the app with: python -m app.server
