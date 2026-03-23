@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Диктофон с транскрибацией и n8n</title>
+    <link rel="stylesheet" href="/app.css" />
+  </head>
+  <body>
+    <main class="page">
+      <section class="hero card">
+        <p class="eyebrow">Локальный MVP</p>
+        <h1>Диктофон, который можно реально запустить</h1>
+        <p class="lead">
+          Открой страницу в браузере, разреши доступ к микрофону, нажми «Начать запись», затем сохрани запись.
+          Браузер может дополнительно распознать речь в текст, а сервер сохранит запись, длинное имя и саммари.
+        </p>
+      </section>
+
+      <section class="grid">
+        <div class="card controls">
+          <h2>Новая запись</h2>
+          <label>
+            Короткое название
+            <input id="title" type="text" placeholder="Например: Встреча по продукту" value="Новая запись" />
+          </label>
+
+          <div class="button-row">
+            <button id="recordBtn" class="primary">Начать запись</button>
+            <button id="stopBtn" disabled>Остановить</button>
+            <button id="speechBtn">Распознавать речь</button>
+          </div>
+
+          <p id="status" class="status">Статус: ожидание.</p>
+
+          <label>
+            Транскрипция
+            <textarea id="transcript" rows="8" placeholder="Здесь появится текст речи или можно вставить его вручную."></textarea>
+          </label>
+
+          <label>
+            Webhook n8n (необязательно)
+            <input id="webhook" type="url" placeholder="https://n8n.example/webhook/..." />
+          </label>
+
+          <div class="button-row">
+            <button id="saveBtn" class="primary">Сохранить запись</button>
+          </div>
+
+          <audio id="player" controls></audio>
+        </div>
+
+        <div class="card list-card">
+          <h2>Сохранённые записи</h2>
+          <p class="hint">После сохранения здесь появятся transcript, summary и длинное имя записи.</p>
+          <div id="recordings" class="recordings"></div>
+        </div>
+      </section>
+    </main>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
